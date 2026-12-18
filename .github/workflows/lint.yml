@@ -1,0 +1,46 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  repo-hygiene:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify CLAUDE.md symlink and required files
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          from pathlib import Path
+          errors = []
+          if not Path("CLAUDE.md").is_symlink() or os.readlink("CLAUDE.md") != "AGENTS.md":
+              errors.append("CLAUDE.md must be a symlink to AGENTS.md")
+          for rel in ["README.md", "AGENTS.md", "SECURITY.md", "LICENSE", "REUSE.toml",
+                      "site/index.html", "site/style.css", "site/CNAME", "site/404.html"]:
+              p = Path(rel)
+              if not p.is_file() or p.stat().st_size == 0:
+                  errors.append(f"Required file missing or empty: {rel}")
+          for e in errors:
+              print(f"ERROR: {e}", file=sys.stderr)
+          sys.exit(1 if errors else 0)
+          PY
+
+      - name: Verify REUSE licensing compliance
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reuse-venv"
+          "$RUNNER_TEMP/reuse-venv/bin/pip" install --disable-pip-version-check --no-deps --only-binary :all: --require-hashes -r .github/reuse-requirements.txt
+          "$RUNNER_TEMP/reuse-venv/bin/reuse" lint
+
+      - name: Run zizmor GitHub Actions static analysis
+        run: pipx run --spec 'zizmor==1.33.1' zizmor --offline .

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="55 53 350 350" role="img" aria-label="Freedom Included">
+  <rect x="55" y="53" width="350" height="350" rx="40" fill="#fff"/>
+  <g stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M230 110V160M230 244V282M208 300L230 340L252 300" stroke="#000"/>
+    <path d="M72 201H140M320 201H388" stroke="#e00000"/>
+    <path d="M73 118L148 160M73 284L148 240M387 118L312 160M387 284L312 240" stroke="#7d0e9e"/>
+    <path d="M195 202H265M230 167V237" stroke="#0a8a0a"/>
+  </g>
+</svg>

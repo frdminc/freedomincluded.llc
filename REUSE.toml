@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Freedom Included / Daniel Joseph Barnhart Clark
+# SPDX-License-Identifier: CC0-1.0
+#
+# REUSE 3.x licensing metadata (https://reuse.software/spec-3.3/).
+# When several annotations match a file, the last matching one applies.
+
+version = 1
+
+[[annotations]]
+path = ["*", ".github/**", "site/**"]
+SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Trivial configuration with no creative content.
+[[annotations]]
+path = [".gitignore", ".github/CODEOWNERS", "site/CNAME", "site/robots.txt"]
+SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Logo letters are outlines of the GNU FreeMono typeface (GPL-3.0-or-later
+# with the GNU font exception), converted to paths.
+[[annotations]]
+path = ["site/logo.svg"]
+SPDX-FileCopyrightText = ["2026 Freedom Included / Daniel Joseph Barnhart Clark", "2002-2012 GNU FreeFont contributors"]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["site/img/rms-tunisia-2012.jpg"]
+SPDX-FileCopyrightText = "2012 Habib M'henni (https://commons.wikimedia.org/wiki/File:GNU_and_Stallman_2012.JPG)"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+
+[[annotations]]
+path = ["site/img/rms-madras-2012.jpg"]
+SPDX-FileCopyrightText = "2012 Pratheesh Prakash (https://commons.wikimedia.org/wiki/File:Richard_Matthew_Stallman_working_on_his_Lemote_Machine.JPG)"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+
+[[annotations]]
+path = ["site/img/danny-clark-fsf-2009.jpg"]
+SPDX-FileCopyrightText = "2009 photograph of Daniel Clark as published by the Free Software Foundation"
+SPDX-License-Identifier = "LicenseRef-FSF-Staff-Photo-2009"
